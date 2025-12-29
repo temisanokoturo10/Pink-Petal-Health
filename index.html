@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Are Not Alone | Women's Health Myth Buster</title>
+
+  <style>
+    /* --- General Styles --- */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow-x: hidden;
+      background: #fff5fa;
+      color: #4a2c3a;
+      line-height: 1.6;
+    }
+
+    /* --- Intro Section --- */
+    #intro {
+      height: 100vh;
+      width: 100%;
+      background: linear-gradient(135deg, #ffdde1, #fce1f1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    #intro h1 {
+      font-size: 4rem;
+      color: #ff69b4;
+      margin: 0;
+      animation: fadeInText 2s ease forwards;
+    }
+
+    #intro p {
+      font-size: 1.5rem;
+      color: #ff85c1;
+      margin: 10px 0 30px;
+      animation: fadeInText 2s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    #enterBtn {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      color: white;
+      background: #ff69b4;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInText 2s ease forwards;
+      animation-delay: 1s;
+    }
+
+    #enterBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      color: #ff85c1;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeInText {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- Header and Nav --- */
+    header {
+      background: #f8c1d9;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #7a1f4c;
+    }
+
+    nav {
+      margin-top: 0.5rem;
+    }
+
+    nav a {
+      margin: 0 10px;
+      color: #7a1f4c;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* --- Main Section --- */
+    #main {
+      min-height: 100vh;
+      padding: 50px 20px;
+      background-color: #fff0f5;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      color: #b03060;
+    }
+
+    a.button, .topic-button {
+      display: inline-block;
+      background: #f06292;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-top: 0.5rem;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    a.button:hover, .topic-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #f06292;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 20px;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #f8c1d9;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* --- Infection Topic Grid --- */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .topic-card {
+      text-align: center;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      perspective: 1000px;
+      position: relative;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* --- Accordion Style --- */
+    .accordion-item {
+      margin-bottom: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(255,51,153,0.2);
+      transition: transform 0.3s;
+    }
+    .accordion-item:hover { transform: translateY(-3px); }
+
+    .accordion-header {
+      width: 100%;
+      padding: 18px 25px;
+      text-align: left;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #ff3366;
+      background-color: #ffe6f0;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid #ffccd9;
+      border-radius: 20px;
+    }
+    .accordion-header:hover { box-shadow: 0 4px 12px rgba(255,51,153,0.3); }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      padding: 0 25px;
+      background-color: #fff0f6;
+      font-size: 1em;
+      line-height: 1.6em;
+      border-radius: 0 0 20px 20px;
+    }
+    .accordion-content p, .accordion-content ul { margin: 20px 0; }
+    .accordion-content ul { padding-left: 25px; }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.4rem; }
+      #intro h1 { font-size: 2.5rem; }
+      #intro p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- --- Intro --- -->
+<section id="intro">
+  <h1>Hello Besties! 💖</h1>
+  <p>Your health, your comfort💗</p>
+  <button id="enterBtn">Enter</button>
+  <div class="heart" style="left:10%">❤️</div>
+  <div class="heart" style="left:30%">💖</div>
+  <div class="heart" style="left:50%">💕</div>
+  <div class="heart" style="left:70%">💗</div>
+  <div class="heart" style="left:90%">💘</div>
+</section>
+
+<!-- --- Main Section --- -->
+<section id="main">
+  <header>
+    <h1>You Are Not Alone 💗</h1>
+    <p>A gentle space for women’s health education</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#infections">Infections</a>
+      <a href="#faq">FAQ</a>
+      <a href="#ask">Ask a Question</a>
+    </nav>
+  </header>
+
+  <!-- Home Card -->
+  <div class="card">
+    <h2>You Are Not Alone</h2>
+    <p>Many women feel scared, confused, or ashamed when they notice symptoms, discharge, test results, or unfamiliar medical terms. This website exists to gently remind you that you are not alone — and that questions about your body are normal.</p>
+    <p>Here, we explain common infections in a calm, honest, and non-judgmental way. No fear. No shame. Just clarity, reassurance, and care.</p>
+  </div>
+
+  <!-- Common Infections -->
+  <div class="card" id="infections">
+    <h2>Common Infections Explained 🦠</h2>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <h3>Staphylococcus aureus</h3>
+        <p>A common bacteria that may live on the skin or nose without causing infection.</p>
+        <a class="topic-button" href="#staph">Read More 💖</a>
+      </div>
+      <div class="topic-card">
+        <h3>Yeast Infection</h3>
+        <p>Fungal overgrowth in the vagina, very common and treatable.</p>
+        <a class="topic-button" href="#yeast">Read More 💖</a>
+      </div>
+      <div class="topic-card">
+        <h3>UTI</h3>
+        <p>An infection in the urinary tract, common in women and treatable.</p>
+        <a class="topic-button" href="#uti">Read More 💖</a>
+      </div>
+      <div class="topic-card">
+        <h3>Bacterial Vaginosis (BV)</h3>
+        <p>Change in natural vaginal bacteria, not a sign of poor hygiene.</p>
+        <a class="topic-button" href="#bv">Read More 💖</a>
+      </div>
+      <div class="topic-card">
+        <h3>Sepsis</h3>
+        <p>A severe response to infection that requires urgent care.</p>
+        <a class="topic-button" href="#sepsis">Read More 💖</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staphylococcus Aureus Section: Card Style -->
+<section id="staph" style="padding:50px 20px; background:#fff0f6;">
+  <h2 style="text-align:center; font-size:2.2em; color:#ff3399; margin-bottom:40px;">Staphylococcus Aureus </h2>
+
+  <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
+
+    <!-- What is Staph -->
+    <div class="staph-card">
+      <h3>🦠 What is Staphylococcus Aureus?</h3>
+      <p>Staphylococcus aureus (or <em>staph</em>) is bacteria commonly found on the skin or nose. Usually harmless, it can cause infections if it enters the body through cuts, wounds, or surgery. MRSA strains are antibiotic-resistant.</p>
+    </div>
+
+    <!-- Transmission -->
+    <div class="staph-card">
+      <h3>🔄 How is it Transmitted?</h3>
+      <p>Spread mainly through direct skin contact, contaminated surfaces, or poor hygiene. Sexual contact is not common, but skin-to-skin contact can transmit if there’s an active infection. Medical devices can also introduce bacteria.</p>
+    </div>
+
+    <!-- Risk Factors -->
+    <div class="staph-card">
+      <h3>⚠️ Risk Factors</h3>
+      <ul>
+        <li>Weakened immune system</li>
+        <li>Hospitalized patients</li>
+        <li>Skin injuries or burns</li>
+        <li>Sharing personal items (towels, razors)</li>
+      </ul>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="staph-card">
+      <h3>🤒 Symptoms</h3>
+      <ul>
+        <li>Red, swollen, painful bumps</li>
+        <li>Pus or drainage</li>
+        <li>Warmth around infection</li>
+        <li>Fever and chills in serious cases</li>
+        <li>Fatigue, weakness</li>
+      </ul>
+    </div>
+
+    <!-- Treatment -->
+    <div class="staph-card">
+      <h3>💊 Treatment</h3>
+      <ul>
+        <li>Topical/oral antibiotics for mild infections</li>
+        <li>IV antibiotics for severe infections</li>
+        <li>Drainage of abscesses</li>
+        <li>Hospitalization for serious cases</li>
+      </ul>
+      <p>MRSA requires specific antibiotics.</p>
+    </div>
+
+    <!-- Prevention -->
+    <div class="staph-card">
+      <h3>🧼 Prevention</h3>
+      <ul>
+        <li>Wash hands regularly</li>
+        <li>Keep wounds clean and covered</li>
+        <li>Do not share personal items</li>
+        <li>Clean frequently touched surfaces</li>
+        <li>Seek prompt medical care for infections</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+  .staph-card {
+    background: linear-gradient(145deg, #ffe6f0, #ffd9ec);
+    border-radius: 20px;
+    padding: 25px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(255,51,153,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .staph-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,51,153,0.3);
+  }
+  .staph-card h3 {
+    color: #ff3366;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+  }
+  .staph-card p, .staph-card ul {
+    font-size: 1em;
+    line-height: 1.6em;
+    color: #333;
+  }
+  .staph-card ul {
+    padding-left: 20px;
+  }
+</style>
+<!-- Yeast Infection Section: Card Style -->
+<section id="yeast" style="padding:50px 20px; background:#fff0f6;">
+  <h2 style="text-align:center; font-size:2.2em; color:#ff3399; margin-bottom:40px;">Yeast Infection </h2>
+
+  <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
+
+    <!-- What is Yeast Infection -->
+    <div class="yeast-card">
+      <h3>🦠 What is a Yeast Infection?</h3>
+      <p>A yeast infection, or vaginal candidiasis, happens when the fungus <em>Candida</em> overgrows in the vagina. Normally, Candida coexists with bacteria to keep the vaginal environment balanced. Up to 75% of women experience a yeast infection at least once in their lifetime.</p>
+    </div>
+
+    <!-- Causes and Risk Factors -->
+    <div class="yeast-card">
+      <h3>⚠️ Causes & Risk Factors</h3>
+      <ul>
+        <li>Antibiotics killing healthy bacteria</li>
+        <li>Hormonal changes (pregnancy, menstrual cycle, birth control)</li>
+        <li>High blood sugar or diabetes</li>
+        <li>Tight or synthetic clothing reducing airflow</li>
+        <li>Weakened immune system</li>
+      </ul>
+    </div>
+
+    <!-- Transmission -->
+    <div class="yeast-card">
+      <h3>🔄 Transmission</h3>
+      <p>Yeast infections are not sexually transmitted. Sexual activity can sometimes trigger or worsen them, but they are not “caught” from a partner.</p>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="yeast-card">
+      <h3>🤒 Symptoms</h3>
+      <ul>
+        <li>Thick, white, clumpy “cottage cheese-like” discharge</li>
+        <li>Burning sensation during urination or intercourse</li>
+        <li>Itching and irritation around the vulva</li>
+        <li>Redness and swelling of the vaginal area</li>
+        <li>Sometimes mild lower abdominal discomfort</li>
+      </ul>
+      <p>These symptoms can feel uncomfortable and isolating, but remember: you are not alone—yeast infections are very common and treatable.</p>
+    </div>
+
+    <!-- Treatment -->
+    <div class="yeast-card">
+      <h3>💊 Treatment</h3>
+      <ul>
+        <li>Over-the-counter antifungal creams or suppositories (1–7 days)</li>
+        <li>Prescription antifungal pills for severe cases</li>
+        <li>Lifestyle adjustments: breathable cotton underwear, avoiding scented soaps</li>
+      </ul>
+      <p>Most infections improve within a few days to a week.</p>
+    </div>
+
+    <!-- Prevention -->
+    <div class="yeast-card">
+      <h3>🧼 Prevention</h3>
+      <ul>
+        <li>Keep the genital area clean and dry</li>
+        <li>Avoid tight synthetic clothing</li>
+        <li>Limit sugar intake</li>
+        <li>Take antibiotics only when necessary</li>
+        <li>Consider probiotics to support healthy vaginal bacteria</li>
+      </ul>
+    </div>
+
+    <!-- Key Takeaways -->
+    <div class="yeast-card">
+      <h3>✅ Key Takeaways</h3>
+      <ul>
+        <li>Yeast infections are extremely common among women.</li>
+        <li>Thick white discharge, itching, and burning are typical symptoms.</li>
+        <li>They are not a sign of poor hygiene or something shameful.</li>
+        <li>Early treatment helps prevent discomfort and recurrence.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS for Yeast Infection Cards -->
+<style>
+  .yeast-card {
+    background: linear-gradient(145deg, #ffe6f0, #ffd9ec);
+    border-radius: 20px;
+    padding: 25px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(255,51,153,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .yeast-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,51,153,0.3);
+  }
+  .yeast-card h3 {
+    color: #ff3366;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+  }
+  .yeast-card p, .yeast-card ul {
+    font-size: 1em;
+    line-height: 1.6em;
+    color: #333;
+  }
+  .yeast-card ul {
+    padding-left: 20px;
+  }
+</style>
+
+<!-- UTI Section: Card Style -->
+<section id="uti" style="padding:50px 20px; background:#fff0f6;">
+  <h2 style="text-align:center; font-size:2.2em; color:#ff3399; margin-bottom:40px;">Urinary Tract Infection (UTI) </h2>
+
+  <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
+
+    <!-- What is UTI -->
+    <div class="uti-card">
+      <h3>🦠 What is a UTI?</h3>
+      <p>A Urinary Tract Infection (UTI) is an infection in any part of the urinary system, most commonly the bladder and urethra. Women are more likely to get UTIs due to a shorter urethra. Up to 50% of women experience a UTI at least once in their lifetime.</p>
+    </div>
+
+    <!-- Causes and Risk Factors -->
+    <div class="uti-card">
+      <h3>⚠️ Causes & Risk Factors</h3>
+      <ul>
+        <li>Most often caused by E. coli bacteria</li>
+        <li>Female anatomy (shorter urethra)</li>
+        <li>Sexual activity</li>
+        <li>Holding urine for long periods</li>
+        <li>Catheter use or hospitalization</li>
+        <li>Weakened immune system or diabetes</li>
+        <li>Pregnancy or hormonal changes</li>
+      </ul>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="uti-card">
+      <h3>🤒 Symptoms</h3>
+      <ul>
+        <li>Burning sensation during urination</li>
+        <li>Frequent urge to urinate</li>
+        <li>Cloudy or strong-smelling urine</li>
+        <li>Mild lower abdominal discomfort</li>
+        <li>Sometimes blood in urine</li>
+        <li>Kidney infection may cause fever, back pain, nausea</li>
+      </ul>
+    </div>
+
+    <!-- Diagnosis -->
+    <div class="uti-card">
+      <h3>🔍 Diagnosis</h3>
+      <ul>
+        <li>Urine tests for bacteria or white blood cells</li>
+        <li>Urine culture to identify bacteria and antibiotic sensitivity</li>
+        <li>Imaging if recurrent or complicated infections</li>
+      </ul>
+    </div>
+
+    <!-- Treatment -->
+    <div class="uti-card">
+      <h3>💊 Treatment</h3>
+      <ul>
+        <li>Antibiotics tailored to the bacteria and infection site</li>
+        <li>Pain relief medications for burning sensation</li>
+        <li>Drinking plenty of water to flush bacteria</li>
+        <li>Hospitalization in severe or kidney infections</li>
+      </ul>
+      <p>Most uncomplicated UTIs improve within a few days of starting treatment.</p>
+    </div>
+
+    <!-- Prevention -->
+    <div class="uti-card">
+      <h3>🧼 Prevention</h3>
+      <ul>
+        <li>Urinate regularly and fully empty the bladder</li>
+        <li>Wipe front to back</li>
+        <li>Drink plenty of water</li>
+        <li>Urinate shortly after sexual activity</li>
+        <li>Avoid irritating feminine products</li>
+        <li>Wear breathable cotton underwear and loose clothing</li>
+      </ul>
+    </div>
+
+    <!-- Key Takeaways -->
+    <div class="uti-card">
+      <h3>✅ Key Takeaways</h3>
+      <ul>
+        <li>UTIs are common, especially in women.</li>
+        <li>Burning, frequent urination, and cloudy urine are typical symptoms.</li>
+        <li>Most UTIs are bacterial and treatable with antibiotics.</li>
+        <li>Early treatment prevents kidney infections and complications.</li>
+        <li>Prevention focuses on hygiene, hydration, and healthy habits.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS for UTI Cards -->
+<style>
+  .uti-card {
+    background: linear-gradient(145deg, #ffe6f0, #ffd9ec);
+    border-radius: 20px;
+    padding: 25px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(255,51,153,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .uti-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,51,153,0.3);
+  }
+  .uti-card h3 {
+    color: #ff3366;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+  }
+  .uti-card p, .uti-card ul {
+    font-size: 1em;
+    line-height: 1.6em;
+    color: #333;
+  }
+  .uti-card ul {
+    padding-left: 20px;
+  }
+</style>
+
+<!-- Bacterial Vaginosis Section: Card Style -->
+<section id="bv" style="padding:50px 20px; background:#fff0f6;">
+  <h2 style="text-align:center; font-size:2.2em; color:#ff3399; margin-bottom:40px;">Bacterial Vaginosis (BV) </h2>
+
+  <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
+
+    <!-- What is BV -->
+    <div class="bv-card">
+      <h3>🦠 What is Bacterial Vaginosis?</h3>
+      <p>BV is a vaginal infection caused by an imbalance of bacteria. Normally, “good” bacteria keep the vagina healthy. In BV, harmful bacteria increase, causing symptoms. Up to 30% of women of reproductive age experience BV.</p>
+    </div>
+
+    <!-- Causes and Risk Factors -->
+    <div class="bv-card">
+      <h3>⚠️ Causes & Risk Factors</h3>
+      <ul>
+        <li>Multiple sexual partners or a new partner (BV is not an STI)</li>
+        <li>Douching or using scented feminine products</li>
+        <li>Smoking</li>
+        <li>Hormonal changes: pregnancy, menstrual cycle, contraceptives</li>
+        <li>Reduced healthy vaginal bacteria from antibiotics or other factors</li>
+      </ul>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="bv-card">
+      <h3>🤒 Symptoms</h3>
+      <ul>
+        <li>Thin, gray, or white vaginal discharge</li>
+        <li>Strong, fishy odor, especially after sex</li>
+        <li>Burning sensation during urination (less common)</li>
+        <li>Mild itching or irritation</li>
+      </ul>
+      <p>BV can be uncomfortable and worrying, but it is treatable and not caused by poor hygiene.</p>
+    </div>
+
+    <!-- Complications -->
+    <div class="bv-card">
+      <h3>⚠️ Complications</h3>
+      <ul>
+        <li>Increased risk of STIs like HIV, chlamydia, gonorrhea</li>
+        <li>Pregnancy complications: preterm labor, low birth weight</li>
+        <li>Pelvic inflammatory disease (PID)</li>
+      </ul>
+    </div>
+
+    <!-- Diagnosis -->
+    <div class="bv-card">
+      <h3>🔍 Diagnosis</h3>
+      <ul>
+        <li>Vaginal examination</li>
+        <li>Microscopic tests of vaginal discharge</li>
+        <li>Ruling out yeast infections or STIs</li>
+      </ul>
+    </div>
+
+    <!-- Treatment -->
+    <div class="bv-card">
+      <h3>💊 Treatment</h3>
+      <ul>
+        <li>Prescription antibiotics: metronidazole or clindamycin</li>
+        <li>Avoid douching and scented products</li>
+        <li>Probiotics may help restore healthy vaginal bacteria</li>
+      </ul>
+      <p>Symptoms usually improve within a few days to a week with treatment.</p>
+    </div>
+
+    <!-- Prevention -->
+    <div class="bv-card">
+      <h3>🧼 Prevention</h3>
+      <ul>
+        <li>Avoid douching and scented feminine products</li>
+        <li>Practice safe sex and limit multiple sexual partners</li>
+        <li>Maintain good hygiene</li>
+        <li>Wear breathable cotton underwear</li>
+        <li>Consider probiotics for vaginal health</li>
+      </ul>
+    </div>
+
+    <!-- Key Takeaways -->
+    <div class="bv-card">
+      <h3>✅ Key Takeaways</h3>
+      <ul>
+        <li>BV is caused by bacterial imbalance, not fungi.</li>
+        <li>Symptoms include thin gray/white discharge and strong odor.</li>
+        <li>It is not caused by poor hygiene and is treatable.</li>
+        <li>Early treatment prevents complications and discomfort.</li>
+        <li>Prevention involves healthy habits, safe sexual practices, and avoiding irritants.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS for BV Cards -->
+<style>
+  .bv-card {
+    background: linear-gradient(145deg, #ffe6f0, #ffd9ec);
+    border-radius: 20px;
+    padding: 25px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(255,51,153,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .bv-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,51,153,0.3);
+  }
+  .bv-card h3 {
+    color: #ff3366;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+  }
+  .bv-card p, .bv-card ul {
+    font-size: 1em;
+    line-height: 1.6em;
+    color: #333;
+  }
+  .bv-card ul {
+    padding-left: 20px;
+  }
+</style>
+<!-- Sepsis Section: Card Style -->
+<section id="sepsis" style="padding:50px 20px; background:#fff0f6;">
+  <h2 style="text-align:center; font-size:2.2em; color:#ff3399; margin-bottom:40px;">Sepsis </h2>
+
+  <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
+
+    <!-- What is Sepsis -->
+    <div class="sepsis-card">
+      <h3>🦠 What is Sepsis?</h3>
+      <p>Sepsis is a life-threatening condition that occurs when the body overreacts to an infection. Instead of fighting the infection normally, the immune system triggers widespread inflammation, which can damage organs and tissues.</p>
+    </div>
+
+    <!-- Causes and Risk Factors -->
+    <div class="sepsis-card">
+      <h3>⚠️ Causes & Risk Factors</h3>
+      <ul>
+        <li>Severe infections like pneumonia, urinary tract infections, skin infections, or bloodstream infections</li>
+        <li>Weakened immune system (elderly, infants, chronic illness, immunosuppressive therapy)</li>
+        <li>Open wounds, surgery, or invasive medical devices (catheters, IV lines)</li>
+        <li>Chronic conditions like diabetes, cancer, or kidney disease</li>
+      </ul>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="sepsis-card">
+      <h3>🤒 Symptoms</h3>
+      <ul>
+        <li>High fever or very low body temperature</li>
+        <li>Rapid heart rate and breathing</li>
+        <li>Confusion or disorientation</li>
+        <li>Severe weakness or fatigue</li>
+        <li>Extreme pain or discomfort</li>
+        <li>Low blood pressure in severe cases</li>
+      </ul>
+    </div>
+
+    <!-- Diagnosis -->
+    <div class="sepsis-card">
+      <h3>🔍 Diagnosis</h3>
+      <ul>
+        <li>Physical examination and checking vital signs</li>
+        <li>Blood tests for infection markers</li>
+        <li>Blood cultures to identify bacteria or fungi</li>
+        <li>Imaging tests (X-ray, CT scan) to find the source of infection</li>
+      </ul>
+    </div>
+
+    <!-- Treatment -->
+    <div class="sepsis-card">
+      <h3>💊 Treatment</h3>
+      <ul>
+        <li>Immediate administration of antibiotics</li>
+        <li>Intravenous fluids to maintain blood pressure</li>
+        <li>Oxygen therapy if needed</li>
+        <li>Medications to support organ function</li>
+        <li>Hospitalization, often in the ICU for severe cases</li>
+      </ul>
+      <p>Early recognition and treatment are critical to survival.</p>
+    </div>
+
+    <!-- Prevention -->
+    <div class="sepsis-card">
+      <h3>🧼 Prevention</h3>
+      <ul>
+        <li>Prompt treatment of infections</li>
+        <li>Vaccinations to prevent infections (flu, pneumonia, etc.)</li>
+        <li>Good hygiene and wound care</li>
+        <li>Regular check-ups if you have chronic conditions</li>
+      </ul>
+    </div>
+
+    <!-- Key Takeaways -->
+    <div class="sepsis-card">
+      <h3>✅ Key Takeaways</h3>
+      <ul>
+        <li>Sepsis is a dangerous overreaction to infection that can damage organs.</li>
+        <li>Symptoms include fever, rapid heartbeat, confusion, and extreme discomfort.</li>
+        <li>Early treatment with antibiotics and supportive care is critical.</li>
+        <li>Prevention focuses on infection control and prompt medical attention.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CSS for Sepsis Cards -->
+<style>
+  .sepsis-card {
+    background: linear-gradient(145deg, #ffe6f0, #ffd9ec);
+    border-radius: 20px;
+    padding: 25px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(255,51,153,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .sepsis-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,51,153,0.3);
+  }
+  .sepsis-card h3 {
+    color: #ff3366;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+  }
+  .sepsis-card p, .sepsis-card ul {
+    font-size: 1em;
+    line-height: 1.6em;
+    color: #333;
+  }
+  .sepsis-card ul {
+    padding-left: 20px;
+  }
+</style>
+
+
+  <!-- FAQ Section: Card Style -->
+<section id="faq" style="padding:50px 20px; background:#fff0f6;">
+  <div class="container" style="max-width:1000px; margin:auto;">
+    <h2 style="text-align:center; font-size:2.2em; color:#ff3399; margin-bottom:40px;">FAQ 🌸</h2>
+
+    <div style="display:flex; flex-wrap:wrap; gap:30px; justify-content:center;">
+      
+      <!-- FAQ Card 1 -->
+      <div class="faq-card">
+        <h3>🦠 Does having an infection mean I’m “dirty”?</h3>
+        <p>Not at all! Infections happen to everyone at some point. Your body is just telling you it needs care, and early attention usually fixes it quickly.</p>
+      </div>
+
+      <!-- FAQ Card 2 -->
+      <div class="faq-card">
+        <h3>👩‍⚕️ How do I know if I should see a doctor?</h3>
+        <p>If something feels off, lasts longer than a few days, or causes pain, it’s always a good idea to check in with a healthcare professional. You’re never bothering anyone by asking for help!</p>
+      </div>
+
+      <!-- FAQ Card 3 -->
+      <div class="faq-card">
+        <h3>💖 Can I prevent infections?</h3>
+        <p>Yes! Simple habits like washing your hands, keeping intimate areas clean and dry, and wearing breathable clothes can help reduce the chances of infection.</p>
+      </div>
+
+      <!-- FAQ Card 4 -->
+      <div class="faq-card">
+        <h3>💧 Is it normal to have discharge?</h3>
+        <p>Totally normal! Everyone has discharge, and it can change with your cycle. But if it smells unusual, causes itching, or comes with pain, it’s time to get it checked.</p>
+      </div>
+
+      <!-- FAQ Card 5 -->
+      <div class="faq-card">
+        <h3>🫖 Are home remedies safe?</h3>
+        <p>Some home remedies can help with comfort, but they’re not a replacement for professional advice. When in doubt, check with a doctor to make sure you’re treating it safely.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CSS for FAQ Cards -->
+<style>
+  .faq-card {
+    background: linear-gradient(145deg, #ffe6f0, #ffd9ec);
+    border-radius: 20px;
+    padding: 25px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(255,51,153,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .faq-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,51,153,0.3);
+  }
+  .faq-card h3 {
+    color: #ff3366;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+  }
+  .faq-card p {
+    font-size: 1em;
+    line-height: 1.6em;
+    color: #333;
+  }
+</style>
+
+  <!-- Ask a Question -->
+  <div class="card" id="ask">
+    <h2>Ask a Question 💌</h2>
+    <textarea rows="4" placeholder="Type your question here..."></textarea>
+  </div>
+</section>
+
+<footer>
+  <p>Educational only · Built with care 💗</p>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.getElementById('enterBtn').onclick = () =>
+    document.getElementById('main').scrollIntoView({behavior:'smooth'});
+
+  // Accordion functionality
+  const headers = document.querySelectorAll(".accordion-header");
+  headers.forEach(header => {
+    header.addEventListener("click", () => {
+      const content = header.nextElementSibling;
+      content.style.maxHeight = content.style.maxHeight ? null : content.scrollHeight + "px";
+    });
+  });
+</script>
+
+</body>
+</html>
